@@ -12,6 +12,8 @@ public class NPCManager : MonoBehaviour
     public GameObject button;
     public string text;
     public bool canText = true;
+    public AudioClip talkSFX;
+    public AudioSource adSrc;
 
     void Update()
     {
@@ -39,6 +41,8 @@ public class NPCManager : MonoBehaviour
         for (int i = 0; i <= TotalVisibleLEtters; i++)
         {
             dialText.maxVisibleCharacters = i;
+            adSrc.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
+            adSrc.PlayOneShot(talkSFX);
             yield return new WaitForSeconds(UnityEngine.Random.Range(0.03f, 0.07f));
         }
     }

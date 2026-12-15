@@ -72,7 +72,7 @@ public class GlassFieldManager : MonoBehaviour
 
     IEnumerator cooldown()
     {
-        yield return new WaitForSeconds(1);
+        yield return new WaitForSeconds(.1f);
         canStorm = true;
     }
 }

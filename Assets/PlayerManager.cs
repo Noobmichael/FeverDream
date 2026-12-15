@@ -1,5 +1,5 @@
+
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -14,7 +14,12 @@ public class PlayerManager : MonoBehaviour
     public float GlassShards = 0f;
     public TextMeshProUGUI shardText;
     public float ShardMultiplier = 1;
+
     public bool invertControls = false;
+    public bool passiveIncome = false;
+    public float amountOfIncome = 0;
+    public float passiveIncomeCldwn = 1;
+    public bool upgradesLoaded = false;
 
     void Update()
     {
@@ -29,13 +34,54 @@ public class PlayerManager : MonoBehaviour
             moveVerti *= -1;
         }
 
-        rb.velocity = new Vector2(moveHoriz*speed, moveVerti*Verticalspeed);
+        rb.velocity = new Vector2(
+            moveHoriz * speed,
+            moveVerti * Verticalspeed
+        );
 
-        shardText.text = GlassShards.ToString("F1");
+        shardText.text = GlassShards.ToString("F0");
     }
 
     public void AddShards(float amount)
     {
+        if (amount <= 0)
+            return;
+
         GlassShards += amount * ShardMultiplier;
+        FindAnyObjectByType<SavingMngr>().SaveGame();
+    }
+
+    public bool SpendShards(float amount)
+    {
+        if (amount <= 0 || GlassShards < amount)
+            return false;
+
+        GlassShards -= amount;
+        FindAnyObjectByType<SavingMngr>().SaveGame();
+
+        return true;
+    }
+
+    public IEnumerator PassiveIncome()
+    {
+        while (passiveIncome)
+        {
+            yield return new WaitForSeconds(passiveIncomeCldwn);
+            AddShards(amountOfIncome);
+        }
+    }
+
+    public void EnablePassiveIncome()
+    {
+        if (!passiveIncome)
+        {
+            passiveIncome = true;
+            StartCoroutine(PassiveIncome());
+        }
+    }
+
+    public void MakePlayerSmol()
+    {
+        transform.localScale *= 0.5f;
     }
 }
