@@ -15,4 +15,4 @@ Save/Load,
 crank that earns the main currency, glass shards.
 mini shops with things that have prons and cons.
 Credits:
-Noobble (me) (and an itty bit of ai since i couldnt figure out some stuff alone and couldnt find it online, im genuinenly so sorry please forgive me D:)
+Noobble (me) (and an itty bit of ai since i couldnt figure out some stuff alone and couldnt find it online, sorry D:)
