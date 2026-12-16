@@ -17,6 +17,7 @@ public class ElevatorScript : MonoBehaviour
     void Start()
     {
         target = PointB;
+        
     }
 
     void Update()

@@ -8,25 +8,25 @@ public class PlayerManager : MonoBehaviour
     public Transform Camera;
     public Vector3 offset;
     public Rigidbody2D rb;
-    public float speed = 5f;
+    public float speed = 8f;
     public float Verticalspeed = 10f;
-
+    private float moveHoriz;
+    private float moveVerti;
     public float GlassShards = 0f;
     public TextMeshProUGUI shardText;
     public float ShardMultiplier = 1;
-
     public bool invertControls = false;
     public bool passiveIncome = false;
     public float amountOfIncome = 0;
     public float passiveIncomeCldwn = 1;
     public bool upgradesLoaded = false;
+    public float cameraSmoothness = 15f;
+
 
     void Update()
     {
-        Camera.position = transform.position + offset;
-
-        float moveHoriz = Input.GetAxisRaw("Horizontal");
-        float moveVerti = Input.GetAxisRaw("Vertical");
+        moveHoriz = Input.GetAxisRaw("Horizontal");
+        moveVerti = Input.GetAxisRaw("Vertical");
 
         if (invertControls)
         {
@@ -40,6 +40,11 @@ public class PlayerManager : MonoBehaviour
         );
 
         shardText.text = GlassShards.ToString("F0");
+    }
+
+    void LateUpdate()
+    {
+        Camera.position = transform.position + offset;
     }
 
     public void AddShards(float amount)
