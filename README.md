@@ -25,3 +25,4 @@ ai was used a little bit (for stuff i couldnt find on the Unity forums or stuff 
 For people from voyage: I didnt track most of my time with lapse (3-4 hours) so thats why my hours are so low :D
 
 Made this project because i had the idea for a longer time but didnt have the motivation to do it. But as i saw the Voyage program on Hack Club i had motivations :D
+Maybe gonna work on the project a lil more.
