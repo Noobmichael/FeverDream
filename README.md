@@ -4,16 +4,22 @@ FEVER DREAM
 you are in a dream,
 cant wake up,
 weird stuff happens.
+Go wake up.
+
 <img width="1010" height="754" alt="image" src="https://github.com/user-attachments/assets/1162d5eb-1101-4a36-b0d6-0d5a22b40e04" />
-Installation guide: just click the game link and click "Play" button.
+Run guide: go to the Itch.io page and click play, if any problems occur contact me :D
 demo: https://noobiemikali.itch.io/fever-dream
-Just run the thing in itch.io.
+
 Features:
 Movement (Flying),
 NPCs with dialogue,
 Save/Load,
 crank that earns the main currency, glass shards.
 mini shops with things that have prons and cons.
+
 Credits:
-Noobble (me) (and an itty bit of ai since i couldnt figure out some stuff alone and couldnt find it online, sorry D:)
+Noobble (me)
+ai was used a little bit (for stuff i couldnt find on the Unity forums or stuff like css for customization in the embed)
 For people from voyage: I didnt track most of my time with lapse (3-4 hours) so thats why my hours are so low :D
+
+Made this project because i had the idea for a longer time but didnt have the motivation to do it. Now i have the motivation :D
